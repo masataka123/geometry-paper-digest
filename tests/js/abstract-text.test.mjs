@@ -20,3 +20,10 @@ test('external markup remains plain text for Astro to escape', () => {
   const parts = abstractTextParts(String.raw`\emph{<img src=x onerror=alert(1)>} & outside`);
   assert.deepEqual(parts, [{text:'<img src=x onerror=alert(1)>',emphasis:true},{text:' & outside',emphasis:false}]);
 });
+
+test('the dimension bounds in Li’s v1 abstract are displayed as inline math', () => {
+  const source = String.raw`when n\le3. For every n\ge4 we construct`;
+  const display = id => abstractTextParts(source, id).map(part => part.text).join('');
+  assert.equal(display('2611.35598v1'), String.raw`when $n\le3$. For every $n\ge4$ we construct`);
+  assert.equal(display('2611.35598v2'), source);
+});
