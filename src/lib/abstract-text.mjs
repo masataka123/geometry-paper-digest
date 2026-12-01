@@ -8,6 +8,14 @@ export function abstractTextParts(source, arxivId) {
     // The metadata omits the math delimiters around both dimension bounds.
     text = source.replace(String.raw`n\le3`, String.raw`$n\le3$`)
       .replace(String.raw`n\ge4`, String.raw`$n\ge4$`);
+  } else if (arxivId === '2611.37427v1') {
+    // Citation labels from the PDF and author-defined symbols from its TeX source.
+    text = source.replace(String.raw`\cite{Dacosta-Duval2013}`, '[DCD13]')
+      .replace(String.raw`\cite{Gaussier-Tsukamoto}`, '[GT22]')
+      .replace(String.raw`\D_r`, String.raw`\mathbb{D}_r`)
+      .replace(String.raw`\FS`, String.raw`\operatorname{FS}`);
+  } else if (arxivId === '2611.37627v1') {
+    text = source.replace(String.raw`\cite[Corollary~4.5]{SL}`, '[CL, Corollary 4.5]');
   }
   const parts = [];
   // Consume math first so emphasis commands inside it remain MathJax's responsibility.

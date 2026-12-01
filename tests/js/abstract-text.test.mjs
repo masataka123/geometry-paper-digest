@@ -27,3 +27,13 @@ test('the dimension bounds in Li’s v1 abstract are displayed as inline math', 
   assert.equal(display('2611.35598v1'), String.raw`when $n\le3$. For every $n\ge4$ we construct`);
   assert.equal(display('2611.35598v2'), source);
 });
+
+test('version-specific abstract notation agrees with the source papers', () => {
+  const brody = String.raw`\cite{Dacosta-Duval2013} \cite{Gaussier-Tsukamoto} \int_{\D_r}f^*ω_{\FS}`;
+  const motivic = String.raw`In \cite[Corollary~4.5]{SL}`;
+  const render = (source, id) => abstractTextParts(source, id).map(part => part.text).join('');
+  assert.equal(render(brody, '2611.37427v1'), String.raw`[DCD13] [GT22] \int_{\mathbb{D}_r}f^*ω_{\operatorname{FS}}`);
+  assert.equal(render(motivic, '2611.37627v1'), 'In [CL, Corollary 4.5]');
+  assert.equal(render(brody, '2611.37627v1'), brody);
+  assert.equal(render(motivic, '2611.37427v1'), motivic);
+});
