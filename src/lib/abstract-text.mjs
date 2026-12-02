@@ -16,7 +16,11 @@ export function abstractTextParts(source, arxivId) {
       .replace(String.raw`\FS`, String.raw`\operatorname{FS}`);
   } else if (arxivId === '2611.37627v1') {
     text = source.replace(String.raw`\cite[Corollary~4.5]{SL}`, '[CL, Corollary 4.5]');
+  } else if (arxivId === '2611.39609v1') {
+    text = source.replace(String.raw`\rank W`, String.raw`\operatorname{rank} W`);
   }
+  text = text.replaceAll(String.raw`K\"ahler`, 'Kähler')
+    .replaceAll(String.raw`Teichm\"uller`, 'Teichmüller');
   const parts = [];
   // Consume math first so emphasis commands inside it remain MathJax's responsibility.
   const tokens = /\$\$[\s\S]*?\$\$|\$[^\n$]*?\$|\\emph\{([^{}]*)\}/g;

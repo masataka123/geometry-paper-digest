@@ -37,3 +37,10 @@ test('version-specific abstract notation agrees with the source papers', () => {
   assert.equal(render(brody, '2611.37627v1'), brody);
   assert.equal(render(motivic, '2611.37427v1'), motivic);
 });
+
+test('displays TeX spellings of names and the Arakelov paper’s rank notation', () => {
+  const source = String.raw`K\"ahler, Teichm\"uller, $\rank W\ge2$`;
+  const display = id => abstractTextParts(source, id).map(part => part.text).join('');
+  assert.equal(display('2611.39609v1'), String.raw`Kähler, Teichmüller, $\operatorname{rank} W\ge2$`);
+  assert.equal(display('2611.39609v2'), String.raw`Kähler, Teichmüller, $\rank W\ge2$`);
+});
