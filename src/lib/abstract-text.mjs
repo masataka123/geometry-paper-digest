@@ -18,8 +18,16 @@ export function abstractTextParts(source, arxivId) {
     text = source.replace(String.raw`\cite[Corollary~4.5]{SL}`, '[CL, Corollary 4.5]');
   } else if (arxivId === '2611.39609v1') {
     text = source.replace(String.raw`\rank W`, String.raw`\operatorname{rank} W`);
+  } else if (arxivId === '2612.03310v1') {
+    text = source.replace(String.raw`\Alb(Y)`, String.raw`\operatorname{Alb}(Y)`);
   }
   text = text.replaceAll(String.raw`K\"ahler`, 'Kähler')
+    .replaceAll(String.raw`K\" ahler`, 'Kähler')
+    .replaceAll(String.raw`hyperk\"ahler`, 'hyperkähler')
+    .replaceAll(String.raw`Poincar\'e`, 'Poincaré')
+    .replaceAll(String.raw`Sz\'ekelyhidi`, 'Székelyhidi')
+    .replaceAll("Amp\\`ere", 'Ampère')
+    .replaceAll(String.raw`\'etale`, 'étale')
     .replaceAll(String.raw`Teichm\"uller`, 'Teichmüller');
   const parts = [];
   // Consume math first so emphasis commands inside it remain MathJax's responsibility.
