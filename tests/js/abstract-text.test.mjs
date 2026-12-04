@@ -32,6 +32,12 @@ test('version-specific abstract notation agrees with the source papers', () => {
   const brody = String.raw`\cite{Dacosta-Duval2013} \cite{Gaussier-Tsukamoto} \int_{\D_r}f^*ω_{\FS}`;
   const motivic = String.raw`In \cite[Corollary~4.5]{SL}`;
   const render = (source, id) => abstractTextParts(source, id).map(part => part.text).join('');
+  const regular = String.raw`\RCD(-1,2n), X_{\reg}\setminus\Supp\Delta, \RCD(-1,2n)`;
+  const genus = String.raw`\SU(3), $\Ahat$-genus, \SU(2)`;
+  assert.equal(render(regular, '2612.04996v1'), String.raw`\mathrm{RCD}(-1,2n), X_{\mathrm{reg}}\setminus\operatorname{Supp}\Delta, \mathrm{RCD}(-1,2n)`);
+  assert.equal(render(genus, '2612.03214v1'), String.raw`\mathrm{SU}(3), $\widehat{A}$-genus, \mathrm{SU}(2)`);
+  assert.equal(render(regular, '2612.03214v1'), regular);
+  assert.equal(render(genus, '2612.04996v1'), genus);
   assert.equal(render(brody, '2611.37427v1'), String.raw`[DCD13] [GT22] \int_{\mathbb{D}_r}f^*ω_{\operatorname{FS}}`);
   assert.equal(render(motivic, '2611.37627v1'), 'In [CL, Corollary 4.5]');
   assert.equal(render(brody, '2611.37627v1'), brody);
