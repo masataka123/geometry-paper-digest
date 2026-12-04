@@ -20,6 +20,13 @@ export function abstractTextParts(source, arxivId) {
     text = source.replace(String.raw`\rank W`, String.raw`\operatorname{rank} W`);
   } else if (arxivId === '2612.03310v1') {
     text = source.replace(String.raw`\Alb(Y)`, String.raw`\operatorname{Alb}(Y)`);
+  } else if (arxivId === '2612.04996v1') {
+    text = source.replaceAll(String.raw`\RCD(`, String.raw`\mathrm{RCD}(`)
+      .replaceAll(String.raw`X_{\reg}`, String.raw`X_{\mathrm{reg}}`)
+      .replaceAll(String.raw`\Supp\Delta`, String.raw`\operatorname{Supp}\Delta`);
+  } else if (arxivId === '2612.03214v1') {
+    text = source.replaceAll(String.raw`\SU(`, String.raw`\mathrm{SU}(`)
+      .replaceAll(String.raw`$\Ahat$`, String.raw`$\widehat{A}$`);
   }
   text = text.replaceAll(String.raw`K\"ahler`, 'Kähler')
     .replaceAll(String.raw`K\" ahler`, 'Kähler')
