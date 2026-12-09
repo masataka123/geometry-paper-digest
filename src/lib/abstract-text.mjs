@@ -29,6 +29,8 @@ export function abstractTextParts(source, arxivId) {
       .replaceAll(String.raw`$\Ahat$`, String.raw`$\widehat{A}$`);
   }
   text = text.replaceAll(String.raw`K\"ahler`, 'Kähler')
+    .replaceAll(String.raw`K\"{a}hler`, 'Kähler')
+    .replaceAll(String.raw`B{\l}ocki`, 'Błocki')
     .replaceAll(String.raw`K\" ahler`, 'Kähler')
     .replaceAll(String.raw`hyperk\"ahler`, 'hyperkähler')
     .replaceAll(String.raw`Poincar\'e`, 'Poincaré')
