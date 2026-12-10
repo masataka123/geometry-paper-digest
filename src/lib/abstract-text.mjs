@@ -24,6 +24,12 @@ export function abstractTextParts(source, arxivId) {
     text = source.replaceAll(String.raw`\RCD(`, String.raw`\mathrm{RCD}(`)
       .replaceAll(String.raw`X_{\reg}`, String.raw`X_{\mathrm{reg}}`)
       .replaceAll(String.raw`\Supp\Delta`, String.raw`\operatorname{Supp}\Delta`);
+  } else if (arxivId === '2612.13494v1') {
+    text = source.replace(String.raw`Ib\'a\~nez N\'u\~nez`, 'Ibáñez Núñez');
+  } else if (arxivId === '2612.14736v1') {
+    text = source.replace(String.raw`\mQ`, String.raw`\mathbb{Q}`);
+  } else if (arxivId === '2612.13279v1') {
+    text = source.replace(String.raw`~\cite[Conjecture 5.2]{SZ26}`, ' [55, Conjecture 5.2]');
   } else if (arxivId === '2612.03214v1') {
     text = source.replaceAll(String.raw`\SU(`, String.raw`\mathrm{SU}(`)
       .replaceAll(String.raw`$\Ahat$`, String.raw`$\widehat{A}$`);
