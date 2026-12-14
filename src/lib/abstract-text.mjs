@@ -39,6 +39,8 @@ export function abstractTextParts(source, arxivId) {
     .replaceAll(String.raw`B{\l}ocki`, 'Błocki')
     .replaceAll(String.raw`K\" ahler`, 'Kähler')
     .replaceAll(String.raw`hyperk\"ahler`, 'hyperkähler')
+    .replaceAll(String.raw`H\"older`, 'Hölder')
+    .replaceAll(String.raw`Koll\'ar`, 'Kollár')
     .replaceAll(String.raw`Poincar\'e`, 'Poincaré')
     .replaceAll(String.raw`Sz\'ekelyhidi`, 'Székelyhidi')
     .replaceAll("Amp\\`ere", 'Ampère')

@@ -50,3 +50,10 @@ test('displays TeX spellings of names and the Arakelov paper’s rank notation',
   assert.equal(display('2611.39609v1'), String.raw`Kähler, Teichmüller, $\operatorname{rank} W\ge2$`);
   assert.equal(display('2611.39609v2'), String.raw`Kähler, Teichmüller, $\rank W\ge2$`);
 });
+
+test('renders Hölder and Kollár in abstract prose and preserves adjacent math', () => {
+  const source = String.raw`H\"older estimates in $L^p$ and Koll\'ar's conjecture`;
+  assert.deepEqual(abstractTextParts(source), [
+    { text: "Hölder estimates in $L^p$ and Kollár's conjecture", emphasis: false }
+  ]);
+});
