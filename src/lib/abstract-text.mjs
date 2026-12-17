@@ -30,6 +30,8 @@ export function abstractTextParts(source, arxivId) {
     text = source.replace(String.raw`\mQ`, String.raw`\mathbb{Q}`);
   } else if (arxivId === '2612.13279v1') {
     text = source.replace(String.raw`~\cite[Conjecture 5.2]{SZ26}`, ' [55, Conjecture 5.2]');
+  } else if (arxivId === '2612.26812v1') {
+    text = source.replace('Ueda class~', 'Ueda class\u00a0');
   } else if (arxivId === '2612.03214v1') {
     text = source.replaceAll(String.raw`\SU(`, String.raw`\mathrm{SU}(`)
       .replaceAll(String.raw`$\Ahat$`, String.raw`$\widehat{A}$`);
@@ -38,7 +40,8 @@ export function abstractTextParts(source, arxivId) {
     .replaceAll(String.raw`K\"{a}hler`, 'Kähler')
     .replaceAll(String.raw`B{\l}ocki`, 'Błocki')
     .replaceAll(String.raw`K\" ahler`, 'Kähler')
-    .replaceAll(String.raw`hyperk\"ahler`, 'hyperkähler')
+    .replaceAll(String.raw`k\"ahler`, 'kähler')
+    .replaceAll(String.raw`P\u{a}un`, 'Păun')
     .replaceAll(String.raw`H\"older`, 'Hölder')
     .replaceAll(String.raw`Koll\'ar`, 'Kollár')
     .replaceAll(String.raw`Poincar\'e`, 'Poincaré')
