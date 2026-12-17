@@ -57,3 +57,16 @@ test('renders Hölder and Kollár in abstract prose and preserves adjacent math'
     { text: "Hölder estimates in $L^p$ and Kollár's conjecture", emphasis: false }
   ]);
 });
+
+test('renders lowercase kähler and Păun while retaining inline formulas', () => {
+  const source = String.raw`k\"ahler, hyperk\"ahler, Cao-P\u{a}un and $K_X$`;
+  assert.deepEqual(abstractTextParts(source), [
+    { text: 'kähler, hyperkähler, Cao-Păun and $K_X$', emphasis: false }
+  ]);
+});
+
+test('keeps Ueda class and its symbol together in the divisor abstract', () => {
+  const source = String.raw`Ueda class~$(\gamma)$`;
+  assert.equal(abstractTextParts(source, '2612.26812v1')[0].text, 'Ueda class\u00a0$(\\gamma)$');
+  assert.equal(abstractTextParts(source, '2612.26812v2')[0].text, source);
+});
