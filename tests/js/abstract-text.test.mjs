@@ -70,3 +70,9 @@ test('keeps Ueda class and its symbol together in the divisor abstract', () => {
   assert.equal(abstractTextParts(source, '2612.26812v1')[0].text, 'Ueda class\u00a0$(\\gamma)$');
   assert.equal(abstractTextParts(source, '2612.26812v2')[0].text, source);
 });
+
+test('renders the real coefficient field only in the Loginov abstract', () => {
+  const source = String.raw`$\RR$-complementary`;
+  assert.equal(abstractTextParts(source, '2612.26941v1')[0].text, String.raw`$\mathbb{R}$-complementary`);
+  assert.equal(abstractTextParts(source, '2612.26941v2')[0].text, source);
+});
