@@ -34,6 +34,11 @@ export function abstractTextParts(source, arxivId) {
     text = source.replace('Ueda class~', 'Ueda class\u00a0');
   } else if (arxivId === '2612.26941v1') {
     text = source.replace(String.raw`$\RR$`, String.raw`$\mathbb{R}$`);
+  } else if (arxivId === '2612.36518v1') {
+    text = source.replaceAll(String.raw`\w\Gr(`, String.raw`\mathrm{wGr}(`);
+  } else if (arxivId === '2612.35430v1') {
+    text = source.replaceAll(String.raw`B\'erczi`, 'Bérczi')
+      .replaceAll(String.raw`L\"ubke`, 'Lübke');
   } else if (arxivId === '2612.03214v1') {
     text = source.replaceAll(String.raw`\SU(`, String.raw`\mathrm{SU}(`)
       .replaceAll(String.raw`$\Ahat$`, String.raw`$\widehat{A}$`);

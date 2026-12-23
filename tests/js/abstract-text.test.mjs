@@ -76,3 +76,14 @@ test('renders the real coefficient field only in the Loginov abstract', () => {
   assert.equal(abstractTextParts(source, '2612.26941v1')[0].text, String.raw`$\mathbb{R}$-complementary`);
   assert.equal(abstractTextParts(source, '2612.26941v2')[0].text, source);
 });
+
+test('renders weighted Grassmannians only in the matching Qureshi abstract', () => {
+  const source = String.raw`$\w\Gr(2,5)$ and $\w\Gr(k,m)$`;
+  assert.equal(abstractTextParts(source, '2612.36518v1')[0].text, String.raw`$\mathrm{wGr}(2,5)$ and $\mathrm{wGr}(k,m)$`);
+  assert.equal(abstractTextParts(source, '2612.36518v2')[0].text, source);
+});
+
+test('renders Bérczi and Lübke without changing the moment map symbol', () => {
+  const source = String.raw`B\'erczi-Kirwan, $\Omega$, L\"ubke-Teleman`;
+  assert.equal(abstractTextParts(source, '2612.35430v1')[0].text, String.raw`Bérczi-Kirwan, $\Omega$, Lübke-Teleman`);
+});
