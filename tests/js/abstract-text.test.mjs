@@ -87,3 +87,9 @@ test('renders Bérczi and Lübke without changing the moment map symbol', () => 
   const source = String.raw`B\'erczi-Kirwan, $\Omega$, L\"ubke-Teleman`;
   assert.equal(abstractTextParts(source, '2612.35430v1')[0].text, String.raw`Bérczi-Kirwan, $\Omega$, Lübke-Teleman`);
 });
+
+test('typesets the real line bundle notation only in the Apsley abstract', () => {
+  const source = String.raw`an irrational \R-line bundle`;
+  assert.equal(abstractTextParts(source, '2612.37453v1')[0].text, String.raw`an irrational $\mathbb{R}$-line bundle`);
+  assert.equal(abstractTextParts(source, '2612.37453v2')[0].text, source);
+});
