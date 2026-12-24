@@ -39,6 +39,8 @@ export function abstractTextParts(source, arxivId) {
   } else if (arxivId === '2612.35430v1') {
     text = source.replaceAll(String.raw`B\'erczi`, 'Bérczi')
       .replaceAll(String.raw`L\"ubke`, 'Lübke');
+  } else if (arxivId === '2612.37453v1') {
+    text = source.replace(String.raw`\R-line bundle`, String.raw`$\mathbb{R}$-line bundle`);
   } else if (arxivId === '2612.03214v1') {
     text = source.replaceAll(String.raw`\SU(`, String.raw`\mathrm{SU}(`)
       .replaceAll(String.raw`$\Ahat$`, String.raw`$\widehat{A}$`);
