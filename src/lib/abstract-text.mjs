@@ -44,6 +44,12 @@ export function abstractTextParts(source, arxivId) {
   } else if (arxivId === '2612.03214v1') {
     text = source.replaceAll(String.raw`\SU(`, String.raw`\mathrm{SU}(`)
       .replaceAll(String.raw`$\Ahat$`, String.raw`$\widehat{A}$`);
+  } else if (arxivId === '2612.42415v1') {
+    // Operator and reference numbers as printed in Seyyedali's PDF abstract.
+    text = source.replaceAll(String.raw`\ddbar`, String.raw`\sqrt{-1}\partial\bar{\partial}`)
+      .replace(String.raw`\cite{MS}`, '[18]')
+      .replace(String.raw`\cite{LWZ}`, '[17]')
+      .replace(String.raw`\cite{JLZ}`, '[12]');
   }
   text = text.replaceAll(String.raw`K\"ahler`, 'Kähler')
     .replaceAll(String.raw`K\"{a}hler`, 'Kähler')

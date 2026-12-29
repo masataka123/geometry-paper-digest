@@ -93,3 +93,10 @@ test('typesets the real line bundle notation only in the Apsley abstract', () =>
   assert.equal(abstractTextParts(source, '2612.37453v1')[0].text, String.raw`an irrational $\mathbb{R}$-line bundle`);
   assert.equal(abstractTextParts(source, '2612.37453v2')[0].text, source);
 });
+
+test('renders both ddbar terms and PDF citations only for Seyyedali v1', () => {
+  const source = String.raw`$\ddbar\varphi$ and $\omega+\ddbar\varphi$ (\cite{MS}), (\cite{LWZ}), (\cite{JLZ})`;
+  const expected = String.raw`$\sqrt{-1}\partial\bar{\partial}\varphi$ and $\omega+\sqrt{-1}\partial\bar{\partial}\varphi$ ([18]), ([17]), ([12])`;
+  assert.equal(abstractTextParts(source, '2612.42415v1')[0].text, expected);
+  assert.equal(abstractTextParts(source, '2612.42415v2')[0].text, source);
+});
