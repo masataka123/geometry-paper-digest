@@ -100,3 +100,9 @@ test('renders both ddbar terms and PDF citations only for Seyyedali v1', () => {
   assert.equal(abstractTextParts(source, '2612.42415v1')[0].text, expected);
   assert.equal(abstractTextParts(source, '2612.42415v2')[0].text, source);
 });
+
+test('expands the d-bar operator in the Liu, Xu and Zhang abstract only', () => {
+  const source = String.raw`$\bar{\pd}$-equations`;
+  assert.equal(abstractTextParts(source, '2612.43309v1')[0].text, String.raw`$\bar{\partial}$-equations`);
+  assert.equal(abstractTextParts(source, '2612.43309v2')[0].text, source);
+});
