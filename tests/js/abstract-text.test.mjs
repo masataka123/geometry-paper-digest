@@ -106,3 +106,12 @@ test('expands the d-bar operator in the Liu, Xu and Zhang abstract only', () => 
   assert.equal(abstractTextParts(source, '2612.43309v1')[0].text, String.raw`$\bar{\partial}$-equations`);
   assert.equal(abstractTextParts(source, '2612.43309v2')[0].text, source);
 });
+
+test('renders the PDF citation and braced accent only for their source versions', () => {
+  const cite = String.raw`\cite[Section~4.2]{LiuY26}`;
+  const accent = "Monge--Amp\\`{e}re";
+  assert.equal(abstractTextParts(cite, '2612.48167v1')[0].text, '[Liu26, Section 4.2]');
+  assert.equal(abstractTextParts(accent, '2612.43689v1')[0].text, 'Monge--Ampère');
+  assert.equal(abstractTextParts(cite, '2612.48167v2')[0].text, cite);
+  assert.equal(abstractTextParts(accent, '2612.43689v2')[0].text, accent);
+});

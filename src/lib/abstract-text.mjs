@@ -44,6 +44,10 @@ export function abstractTextParts(source, arxivId) {
   } else if (arxivId === '2612.03214v1') {
     text = source.replaceAll(String.raw`\SU(`, String.raw`\mathrm{SU}(`)
       .replaceAll(String.raw`$\Ahat$`, String.raw`$\widehat{A}$`);
+  } else if (arxivId === '2612.48167v1') {
+    text = source.replace(String.raw`\cite[Section~4.2]{LiuY26}`, '[Liu26, Section 4.2]');
+  } else if (arxivId === '2612.43689v1') {
+    text = source.replace("Amp\\`{e}re", 'Ampère');
   } else if (arxivId === '2612.43309v1') {
     text = source.replace(String.raw`\bar{\pd}`, String.raw`\bar{\partial}`);
   } else if (arxivId === '2612.42415v1') {
